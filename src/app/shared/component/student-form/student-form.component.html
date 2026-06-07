@@ -1,0 +1,102 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card bg-info">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">
+                        Student Registration
+                    </h2>
+                    <form #studentForm="ngForm" (ngSubmit)="onsubmit()">
+                        <div class="form-group mb-3">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" name="fullName" ngModel required
+                                #fullName="ngModel">
+                           <strong class="text-danger" *ngIf="fullName.touched && fullName.hasError('required')">  
+                                FullName is Required failled
+                            </strong>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Email</label>
+                            <input type="email" class="form-control" name="email" ngModel required email
+                            pattern="^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+                                #email="ngModel">
+                           <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+                            Email is Required 
+                           </strong>
+                           <strong class="text-danger" *ngIf="email.touched && email.hasError('pattern')">
+                             Enter valid Email
+                           </strong>
+                           
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Mobile Number</label>
+                            <input type="text" class="form-control" name="mobile" ngModel required maxlength="10" pattern="[0-9]{10}"
+                                #mobile="ngModel">
+                            <strong class="text-danger" *ngIf="mobile.dirty && mobile.hasError('pattern')">
+                                Mobile must be 10 digits
+                            </strong>
+                            <strong class="text-danger" *ngIf="mobile.touched && mobile.hasError('required')">
+                                Mobile Number Required failled
+                            </strong>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Gender</label>
+                            <br>
+                            <label class="mr-3">
+                                <input type="radio" name="gender" value="Male" ngModel required>
+                                Male
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="Female" ngModel required>
+                                Female
+                            </label>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Course</label>
+                            <select class="form-control" name="course" ngModel required #course="ngModel">
+                                <option value="">
+                                    Select Course
+                                </option>
+                                <option value="Angular">
+                                    Angular
+                                </option>
+                                <option value="Node JS">
+                                    Node JS
+                                </option>
+                                <option value="React">
+                                    React
+                                </option>
+                            </select>
+                            <strong class="text-danger" *ngIf="course.touched && course.hasError('required')"> 
+                                Course is required
+                            </strong>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Address</label>
+                            <textarea rows="3" class="form-control" name="address" ngModel required #address="ngModel">
+                            </textarea>
+                            <strong  class="text-danger" *ngIf="address.touched && address.hasError('required')">
+                                Address is required
+                            </strong>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label>
+                                <input type="checkbox" name="terms" ngModel required #terms="ngModel">
+                                Accept Terms & Conditions
+                            </label>
+
+                            <br>
+                            <strong class="text-danger" *ngIf="terms.touched && terms.hasError('required')">
+                                Please accept terms
+                            </strong>
+                        </div>
+                        <button class="btn btn-primary btn-block" [disabled]="studentForm.invalid">
+                            Add Form
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
